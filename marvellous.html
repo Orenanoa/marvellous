@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvellous Digital Solutions | Uganda's Premier Tech Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --gradient: linear-gradient(135deg, #3498db, #2c3e50);
+            --gradient-accent: linear-gradient(135deg, #e74c3c, #c0392b);
+            --gradient-gold: linear-gradient(135deg, #ffd700, #ff8c00);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 16px;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0a0f1c;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 800;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-weight: 400;
+            color: #b0b0b0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: var(--shadow);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gradient-accent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn i {
+            margin-left: 10px;
+            transition: var(--transition);
+        }
+
+        .btn:hover i {
+            transform: translateX(8px);
+        }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+        }
+
+        .btn-accent:before {
+            background: var(--gradient);
+        }
+
+        .btn-gold {
+            background: var(--gradient-gold);
+            color: #333;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            display: inline-block;
+            position: relative;
+            background: linear-gradient(135deg, #fff, #3498db);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title h2:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 6px;
+            background: var(--gradient);
+            margin: 20px auto;
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        /* Glass Morphism Effect */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(10, 15, 28, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background: rgba(10, 15, 28, 0.95);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo i {
+            margin-right: 12px;
+            font-size: 36px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 40px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 26px;
+            z-index: 1001;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(ellipse at center, rgba(52, 152, 219, 0.2) 0%, rgba(10, 15, 28, 0) 70%);
+            color: white;
+            text-align: center;
+            padding: 220px 0 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            color: white;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #fff, #3498db);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-1200px) rotate(720deg);
+            }
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: rgba(30, 35, 50, 0.7);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .service-card:hover:before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            font-size: 70px;
+            margin-bottom: 30px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        /* About Page Styles */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff, #3498db);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+
+        .team-member {
+            background: rgba(30, 35, 50, 0.7);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .team-member:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .member-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Portfolio Page Styles */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: rgba(30, 35, 50, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: #d0d0d0;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .portfolio-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-image {
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-image img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-info {
+            padding: 30px;
+            background: rgba(30, 35, 50, 0.7);
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        /* Contact Page Styles */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            flex-shrink: 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-text h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: rgba(30, 35, 50, 0.7);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: rgba(20, 25, 40, 0.7);
+            color: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background: rgba(25, 30, 45, 0.9);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 25px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: radial-gradient(ellipse at center, rgba(52, 152, 219, 0.15) 0%, rgba(10, 15, 28, 0) 70%);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item {
+            padding: 40px 30px;
+            background: rgba(30, 35, 50, 0.7);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1.3rem;
+            color: #d0d0d0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 15, 28, 0.95);
+            color: white;
+            padding: 100px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 20px;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-8px) scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 16px;
+            color: #888;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            font-size: 22px;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                flex-direction: column;
+                background: rgba(20, 25, 40, 0.95);
+                backdrop-filter: blur(10px);
+                text-align: left;
+                transition: 0.5s;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+                padding: 120px 40px 40px;
+                z-index: 1000;
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .hamburger {
+                display: block;
+                position: relative;
+                z-index: 1001;
+            }
+            
+            .hero {
+                padding: 180px 0 120px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-form {
+                padding: 40px 30px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card, .portfolio-item, .contact-form {
+                padding: 30px 25px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" data-page="home"><i class="fas fa-rocket"></i>Marvellous<span>Digital</span></a>
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home" class="active">Home</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="services">Services</a></li>
+                    <li><a href="#" data-page="portfolio">Portfolio</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="floating-elements">
+                <div class="floating-element" style="width: 60px; height: 60px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+                <div class="floating-element" style="width: 80px; height: 80px; top: 20%; left: 80%; animation-delay: 2s;"></div>
+                <div class="floating-element" style="width: 40px; height: 40px; top: 60%; left: 15%; animation-delay: 4s;"></div>
+                <div class="floating-element" style="width: 70px; height: 70px; top: 70%; left: 70%; animation-delay: 6s;"></div>
+                <div class="floating-element" style="width: 50px; height: 50px; top: 40%; left: 50%; animation-delay: 8s;"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Transform Your Digital Presence</h1>
+                    <p>We create stunning digital experiences that drive growth for businesses across Uganda. From cutting-edge websites to powerful mobile apps, we bring your vision to life.</p>
+                    <div class="hero-btns">
+                        <a href="#" data-page="services" class="btn">Explore Services <i class="fas fa-arrow-right"></i></a>
+                        <a href="#" data-page="contact" class="btn btn-accent">Start Project <i class="fas fa-paper-plane"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview Section -->
+        <section id="services-preview">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                </div>
+                <p class="section-subtitle">We offer a comprehensive suite of digital services designed to elevate your business and drive measurable results in the competitive Ugandan market.</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Website Development</h3>
+                        <p>Custom, responsive websites that work perfectly on all devices and help your business stand out online with cutting-edge design and functionality.</p>
+                        <a href="#" data-page="services" class="btn" style="margin-top: 25px;">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile App Development</h3>
+                        <p>Native and cross-platform mobile applications for iOS and Android to engage your customers on the go with seamless user experiences.</p>
+                        <a href="#" data-page="services" class="btn" style="margin-top: 25px;">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Digital Marketing</h3>
+                        <p>Strategic online marketing campaigns to increase your visibility, generate qualified leads, and drive sustainable business growth.</p>
+                        <a href="#" data-page="services" class="btn" style="margin-top: 25px;">Learn More</a>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 60px;">
+                    <a href="#" data-page="services" class="btn btn-accent">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="187">0</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="124">0</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="15">0</div>
+                        <div class="stat-label">Team Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="6">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview Section -->
+        <section id="portfolio-preview">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured Work</h2>
+                </div>
+                <p class="section-subtitle">Explore some of our recent projects that showcase our expertise, creativity, and commitment to delivering exceptional digital solutions.</p>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="E-commerce Website">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Kampala Fashion Store</h3>
+                            <p>Complete e-commerce solution with payment integration, inventory management, and responsive design.</p>
+                            <a href="#" data-page="portfolio" class="btn" style="margin-top: 20px;">View Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mobile App">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>UG Food Delivery App</h3>
+                            <p>Mobile application for food ordering and delivery with real-time tracking and secure payments.</p>
+                            <a href="#" data-page="portfolio" class="btn" style="margin-top: 20px;">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 60px;">
+                    <a href="#" data-page="portfolio" class="btn">View Full Portfolio</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-content">
+        <section class="hero" style="padding: 200px 0 120px; background: radial-gradient(ellipse at center, rgba(231, 76, 60, 0.2) 0%, rgba(10, 15, 28, 0) 70%);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>About Marvellous Digital</h1>
+                    <p>Discover our journey, mission, and the passionate team behind Uganda's most innovative digital solutions company.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Our Team">
+                    </div>
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Founded in 2017, Marvellous Digital Solutions began as a small startup with a big vision: to transform Uganda's digital landscape by providing world-class web and mobile solutions to local businesses.</p>
+                        <p>Over the years, we've grown into a full-service digital agency with a team of 15 talented professionals specializing in various aspects of digital technology, design, and marketing.</p>
+                        <p>Our mission is to empower Ugandan businesses with cutting-edge digital tools that help them compete effectively in the modern marketplace and achieve sustainable growth.</p>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 35px;">Get In Touch</a>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 120px;">
+                    <h2>Meet Our Team</h2>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>David Mugisha</h3>
+                        <p>CEO & Founder</p>
+                        <p>With over 12 years of experience in web development, David leads our team with vision, expertise, and a passion for innovation.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Sarah Nalwoga</h3>
+                        <p>Creative Director</p>
+                        <p>Sarah brings 9 years of design experience, ensuring our projects are both visually stunning and highly functional.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>James Kato</h3>
+                        <p>Lead Developer</p>
+                        <p>James specializes in backend development and system architecture for complex web applications and mobile solutions.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Grace Akello</h3>
+                        <p>Digital Marketing Manager</p>
+                        <p>Grace develops and implements effective digital marketing strategies that drive measurable results for our clients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services-page" class="page-content">
+        <section class="hero" style="padding: 200px 0 120px; background: radial-gradient(ellipse at center, rgba(52, 152, 219, 0.25) 0%, rgba(10, 15, 28, 0) 70%);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Our Services</h1>
+                    <p>Comprehensive digital solutions meticulously crafted to meet the unique needs and challenges of Ugandan businesses.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Website Development</h3>
+                        <p>We create responsive, user-friendly websites that work seamlessly across all devices. Our websites are optimized for performance, SEO, and conversion.</p>
+                        <ul style="text-align: left; margin-top: 25px; color: #d0d0d0;">
+                            <li>Custom website design & development</li>
+                            <li>E-commerce solutions with payment integration</li>
+                            <li>Content Management Systems (WordPress, etc.)</li>
+                            <li>Website maintenance & ongoing support</li>
+                        </ul>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 25px;">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile App Development</h3>
+                        <p>We develop native and cross-platform mobile applications for iOS and Android that provide exceptional user experiences and drive engagement.</p>
+                        <ul style="text-align: left; margin-top: 25px; color: #d0d0d0;">
+                            <li>iOS app development (Swift)</li>
+                            <li>Android app development (Kotlin/Java)</li>
+                            <li>Cross-platform solutions (React Native, Flutter)</li>
+                            <li>App maintenance, updates & support</li>
+                        </ul>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 25px;">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Digital Marketing</h3>
+                        <p>Our data-driven digital marketing strategies help businesses increase online visibility, generate qualified leads, and drive sustainable growth.</p>
+                        <ul style="text-align: left; margin-top: 25px; color: #d0d0d0;">
+                            <li>Search Engine Optimization (SEO)</li>
+                            <li>Social Media Marketing & Management</li>
+                            <li>Pay-Per-Click Advertising (Google Ads, Facebook Ads)</li>
+                            <li>Content Marketing & Strategy</li>
+                        </ul>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 25px;">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Graphics Design</h3>
+                        <p>We create visually compelling designs that capture attention, communicate your brand message effectively, and drive user engagement.</p>
+                        <ul style="text-align: left; margin-top: 25px; color: #d0d0d0;">
+                            <li>Logo design & comprehensive branding</li>
+                            <li>Marketing materials (brochures, flyers, banners)</li>
+                            <li>Social media graphics & templates</li>
+                            <li>UI/UX design for websites & applications</li>
+                        </ul>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 25px;">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-trademark"></i>
+                        </div>
+                        <h3>Branding</h3>
+                        <p>We develop comprehensive branding strategies that create strong, memorable identities for businesses and build lasting customer relationships.</p>
+                        <ul style="text-align: left; margin-top: 25px; color: #d0d0d0;">
+                            <li>Brand strategy development & positioning</li>
+                            <li>Visual identity design (logos, color palettes, typography)</li>
+                            <li>Brand guidelines & style guides</li>
+                            <li>Brand storytelling & messaging</li>
+                        </ul>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 25px;">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Web Hosting & Domains</h3>
+                        <p>We provide reliable, secure hosting solutions and domain registration services to keep your website running smoothly and efficiently.</p>
+                        <ul style="text-align: left; margin-top: 25px; color: #d0d0d0;">
+                            <li>Domain registration & management</li>
+                            <li>Web hosting services (shared, VPS, dedicated)</li>
+                            <li>SSL certificates for security</li>
+                            <li>Professional email hosting</li>
+                        </ul>
+                        <a href="#" data-page="contact" class="btn" style="margin-top: 25px;">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: radial-gradient(ellipse at center, rgba(46, 204, 113, 0.1) 0%, rgba(10, 15, 28, 0) 70%);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Process</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Discovery & Planning</h3>
+                        <p>We begin by thoroughly understanding your business goals, target audience, and project requirements to create a comprehensive strategic plan.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <h3>Design & Development</h3>
+                        <p>Our talented team creates innovative designs and develops robust solutions that align perfectly with your brand and business objectives.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Launch & Support</h3>
+                        <p>We meticulously deploy your project and provide ongoing support to ensure optimal performance, security, and user satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio-page" class="page-content">
+        <section class="hero" style="padding: 200px 0 120px; background: radial-gradient(ellipse at center, rgba(155, 89, 182, 0.2) 0%, rgba(10, 15, 28, 0) 70%);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Our Portfolio</h1>
+                    <p>Explore our recent projects and see how we've helped businesses across Uganda transform their digital presence and achieve remarkable results.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="portfolio-filters">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="web">Web Development</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+                    <button class="filter-btn" data-filter="branding">Branding</button>
+                </div>
+
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-category="web">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="E-commerce Website">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Kampala Fashion Store</h3>
+                            <p>Complete e-commerce solution with payment integration, inventory management, and responsive design for a leading Ugandan fashion retailer.</p>
+                            <a href="#" data-page="contact" class="btn" style="margin-top: 20px;">Start Similar Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-category="mobile">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mobile App">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>UG Food Delivery App</h3>
+                            <p>Feature-rich mobile application for food ordering and delivery with real-time tracking, secure payments, and restaurant management.</p>
+                            <a href="#" data-page="contact" class="btn" style="margin-top: 20px;">Start Similar Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-category="branding">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Branding">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Mountain Coffee Branding</h3>
+                            <p>Complete branding package for a premium Ugandan coffee company, including logo, packaging, and marketing materials.</p>
+                            <a href="#" data-page="contact" class="btn" style="margin-top: 20px;">Start Similar Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-category="web">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Corporate Website">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Nile Bank Corporate Website</h3>
+                            <p>Corporate website with customer portal, online banking integration, and responsive design for a leading financial institution.</p>
+                            <a href="#" data-page="contact" class="btn" style="margin-top: 20px;">Start Similar Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-category="mobile">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Fitness App">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Kampala Fitness Tracker</h3>
+                            <p>Mobile fitness application with personalized workout plans, progress tracking, and social features for a health-conscious community.</p>
+                            <a href="#" data-page="contact" class="btn" style="margin-top: 20px;">Start Similar Project</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-category="branding">
+                        <div class="portfolio-image">
+                            <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Restaurant Branding">
+                        </div>
+                        <div class="portfolio-info">
+                            <h3>Pearl Restaurant Branding</h3>
+                            <p>Complete visual identity for an upscale restaurant in Kampala, including logo, menu design, and marketing collateral.</p>
+                            <a href="#" data-page="contact" class="btn" style="margin-top: 20px;">Start Similar Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-content">
+        <section class="hero" style="padding: 200px 0 120px; background: radial-gradient(ellipse at center, rgba(243, 156, 18, 0.2) 0%, rgba(10, 15, 28, 0) 70%);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Contact Us</h1>
+                    <p>Ready to start your digital transformation journey? Get in touch with us today for a free consultation and project estimate.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Our Location</h3>
+                                <p>Plot 123, Kampala Road<br>Kampala, Uganda</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Phone Number</h3>
+                                <p>+256 700 123 456<br>+256 750 987 654</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Email Address</h3>
+                                <p>info@marvellousdigital.ug<br>support@marvellousdigital.ug</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Working Hours</h3>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactName">Full Name</label>
+                                    <input type="text" id="contactName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Email Address</label>
+                                    <input type="email" id="contactEmail" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" class="form-control" rows="6" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Send Message <i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 0;">
+            <div class="container">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63841.63205621718!2d32.52974324999999!3d0.34759635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb93f2d0f26f%3A0x4f6ac4b4de29b2f!2sKampala%2C%20Uganda!5e0!3m2!1sen!2s!4v1689876543210!5m2!1sen!2s" width="100%" height="500" style="border:0; border-radius: var(--border-radius);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Marvellous Digital</h3>
+                    <p>Your trusted partner for comprehensive digital solutions in Uganda. We help businesses establish and grow their online presence with cutting-edge technology and creative design.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" data-page="about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#" data-page="portfolio"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                        <li><a href="#" data-page="contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Website Development</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Mobile App Development</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Digital Marketing</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Graphics Design</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Branding</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +256 700 123 456</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@marvellousdigital.ug</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon - Fri: 8:00 - 18:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Marvellous Digital Solutions. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> in Uganda</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Initialize Three.js for 3D background
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // Create particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            // Material
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0x3498db,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            // Points system
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 5;
+            
+            // Mouse movement effect
+            let mouseX = 0;
+            let mouseY = 0;
+            
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.x += 0.001;
+                particlesMesh.rotation.y += 0.001;
+                
+                // Mouse interaction
+                particlesMesh.rotation.y += mouseX * 0.0005;
+                particlesMesh.rotation.x += mouseY * 0.0005;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Initialize GSAP animations
+        function initAnimations() {
+            // Register ScrollTrigger plugin
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate elements on scroll
+            gsap.utils.toArray('.service-card, .portfolio-item, .team-member, .stat-item').forEach(item => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+            
+            // Animate section titles
+            gsap.utils.toArray('.section-title').forEach(title => {
+                gsap.from(title, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+        }
+        
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize 3D background and animations
+            initThreeJS();
+            initAnimations();
+            
+            // Set initial active page
+            showPage('home');
+            
+            // Add event listeners to navigation links
+            document.querySelectorAll('[data-page]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                    
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                });
+            });
+            
+            // Update active nav link
+            function updateActiveNavLink(page) {
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === page) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Show specific page
+            function showPage(page) {
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show selected page
+                document.getElementById(`${page}-page`).classList.add('active');
+                
+                // Update active nav link
+                updateActiveNavLink(page);
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            // Mobile Navigation Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburger.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                const backToTop = document.querySelector('.back-to-top');
+                
+                if(window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                    backToTop.classList.add('active');
+                } else {
+                    header.classList.remove('scrolled');
+                    backToTop.classList.remove('active');
+                }
+            });
+            
+            // Contact Form Submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('contactName').value;
+                const email = document.getElementById('contactEmail').value;
+                const subject = document.getElementById('contactSubject').value;
+                const message = document.getElementById('contactMessage').value;
+                
+                // In a real application, you would send this data to a server
+                // For this example, we'll show a success message with animation
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                submitBtn.style.background = 'var(--gradient-gold)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.style.background = '';
+                    alert(`Thank you ${name}! Your message has been sent. We will get back to you at ${email} within 24 hours.`);
+                }, 2000);
+                
+                // Reset the form
+                this.reset();
+            });
+            
+            // Portfolio Filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            gsap.to(item, { 
+                                duration: 0.5, 
+                                opacity: 1, 
+                                display: 'block',
+                                ease: 'power3.out'
+                            });
+                        } else {
+                            gsap.to(item, { 
+                                duration: 0.3, 
+                                opacity: 0, 
+                                display: 'none',
+                                ease: 'power3.out'
+                            });
+                        }
+                    });
+                });
+            });
+            
+            // Animated counter for stats
+            function animateCounter() {
+                const counters = document.querySelectorAll('.stat-number');
+                const speed = 200;
+                
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+                    
+                    if(count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(animateCounter, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                });
+            }
+            
+            // Initialize counter when stats section is in view
+            const statsSection = document.querySelector('.stats-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        animateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>
